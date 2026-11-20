@@ -1,13 +1,27 @@
 package com.pmdm.recetas.ui.features.receta
 
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.snapshots.SnapshotStateList
+import androidx.compose.runtime.toMutableStateList
 import androidx.lifecycle.ViewModel
 import com.pmdm.recetas.data.RecetaRepository
 
-class RecetaViewModel : ViewModel() {
-    var recetaUiState by mutableStateOf(RecetaRepository().get().toRecetaUiState())
+class RecetasViewModel : ViewModel() {
+    private val recetaRepository = RecetaRepository()
+    val recetasUiState: SnapshotStateList<RecetaUiState>
+        = recetaRepository.get().map { it.toRecetaUiState() }.toMutableStateList()
+    var actualRecetaIndex: Int = 0
+
+    var recetaUiState: RecetaUiState
+        get() {
+            return recetasUiState[actualRecetaIndex]
+        }
+        set(value) {
+            recetasUiState[actualRecetaIndex] = value
+        }
 
     fun onLiked() {
         recetaUiState = recetaUiState.copy(
