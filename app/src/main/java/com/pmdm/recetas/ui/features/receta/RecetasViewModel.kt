@@ -4,9 +4,13 @@ import androidx.compose.runtime.snapshots.SnapshotStateList
 import androidx.compose.runtime.toMutableStateList
 import androidx.lifecycle.ViewModel
 import com.pmdm.recetas.data.RecetaRepository
+import dagger.hilt.android.lifecycle.HiltViewModel
+import javax.inject.Inject
 
-class RecetasViewModel : ViewModel() {
-    private val recetaRepository = RecetaRepository()
+@HiltViewModel
+class RecetasViewModel @Inject constructor(
+    private val recetaRepository: RecetaRepository
+) : ViewModel() {
     val recetasUiState: SnapshotStateList<RecetaUiState>
         = recetaRepository.get().map { it.toRecetaUiState() }.toMutableStateList()
 

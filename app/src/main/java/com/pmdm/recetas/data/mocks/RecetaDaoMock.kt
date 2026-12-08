@@ -1,6 +1,8 @@
 package com.pmdm.recetas.data.mocks
 
-class RecetaDaoMock {
+import javax.inject.Inject
+
+class RecetaDaoMock @Inject constructor(){
     private var recetas = mutableListOf(
         RecetaMock(
             name = "Magdalenas de la abuela",
